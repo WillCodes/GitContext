@@ -1,0 +1,36 @@
+<idea-plugin>
+    <id>org.GitContext</id>
+    <name>GitContext</name>
+    <vendor>Will</vendor>
+
+    <description><![CDATA[
+        Sends files from the Commit tool window to a JetBrains Air agent session.
+        <ul>
+            <li>A button above the commit message asks an agent to review the files selected for commit.</li>
+            <li>A context menu entry adds selections that include unversioned files.</li>
+        </ul>
+        Requires the bundled Air plugin. Nothing is sent until you submit the prompt.
+        ]]></description>
+
+    <depends>com.intellij.modules.platform</depends>
+    <depends>com.intellij.modules.vcs</depends>
+    <depends>com.intellij.air</depends>
+
+    <resource-bundle>messages.GitContextBundle</resource-bundle>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <notificationGroup id="GitContext" displayType="BALLOON" key="notification.group.name"/>
+    </extensions>
+
+    <actions>
+        <action id="GitContext.ReviewIncludedChanges"
+                class="org.gitcontext.ReviewIncludedChangesAction"
+                icon="/icons/requestReview.svg">
+            <add-to-group group-id="Vcs.MessageActionGroup" anchor="last"/>
+        </action>
+        <action id="GitContext.AddUnversionedSelection"
+                class="org.gitcontext.AddUnversionedSelectionAction">
+            <add-to-group group-id="ChangesViewPopupMenu" anchor="after" relative-to-action="CopyReferencePopupGroup"/>
+        </action>
+    </actions>
+</idea-plugin>
